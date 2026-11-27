@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>HK Sky Flight — Victoria Harbour Run</title>
+    <script type="module" crossorigin src="./assets/index-Bv1T-tQ-.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DZjgPeLF.css">
+  </head>
+  <body>
+    <canvas id="scene" aria-label="Interactive flying world over a stylised Victoria Harbour. Dodge the towers."></canvas>
+
+    <!-- Loading -->
+    <div id="loading" class="overlay-screen">
+      <div class="brand-mark">✦</div>
+      <p class="loading-text">Preparing the flight…</p>
+    </div>
+
+    <!-- HUD -->
+    <div id="hud" class="hidden-ui">
+      <header class="hud-top-left">
+        <div class="brand-row"><span class="brand-mark small">✦</span><span class="brand-name">SKYWARD&nbsp;LINE</span></div>
+        <div class="brand-sub">HONG KONG HARBOUR EXPEDITIONS</div>
+      </header>
+
+      <div class="hud-top-right capsule" id="tod-bar" role="group" aria-label="Time of day">
+        <button data-tod="sunrise">Sunrise</button>
+        <button data-tod="daylight">Daylight</button>
+        <button data-tod="golden" class="active">Golden hour</button>
+        <button data-tod="sunset">Sunset</button>
+        <button data-tod="starlight">Starlight</button>
+      </div>
+
+      <div class="hud-bottom-left">
+        <div class="in-flight">IN FLIGHT</div>
+        <h1 class="hud-title">The Harbour Run</h1>
+        <div class="stats">
+          <div class="stat"><span class="stat-label">DISTANCE</span><span class="stat-value" id="stat-distance">0.00 km</span></div>
+          <div class="stat"><span class="stat-label">ALTITUDE</span><span class="stat-value" id="stat-altitude">0 m</span></div>
+          <div class="stat"><span class="stat-label">SPEED</span><span class="stat-value" id="stat-speed">0 m/s</span></div>
+        </div>
+        <div class="capsule speed-ctl">
+          <button id="btn-slower" aria-label="Decrease speed">−</button>
+          <span class="speed-ctl-label">SPEED</span>
+          <button id="btn-faster" aria-label="Increase speed">+</button>
+        </div>
+      </div>
+
+      <div class="hud-bottom-right capsule">
+        <button id="btn-pause">Pause</button>
+        <span class="divider"></span>
+        <button id="btn-camera">Quarter view</button>
+        <span class="divider"></span>
+        <button id="btn-help" aria-label="Flight controls">?</button>
+      </div>
+
+      <div id="paused-banner" class="paused-banner hidden">FLIGHT PAUSED</div>
+    </div>
+
+    <!-- Help panel -->
+    <div id="help-panel" class="panel hidden">
+      <h2>Flight controls</h2>
+      <div class="help-cols">
+        <div>
+          <h3>Keyboard</h3>
+          <ul>
+            <li><b>← → ↑ ↓</b> / <b>W A S D</b> — steer</li>
+            <li><b>W / S</b> also nudge speed in menus of the sky*</li>
+            <li><b>V</b> — change camera</li>
+            <li><b>P</b> / <b>Esc</b> — pause</li>
+            <li><b>H</b> — hide interface</li>
+            <li><b>Enter</b> — start / restart</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Mouse / Touch</h3>
+          <ul>
+            <li><b>Drag</b> — steer the craft</li>
+            <li><b>Scroll</b> — widen the lens</li>
+            <li>Dodge towers, cranes &amp; bridge decks.</li>
+            <li>One hit ends the flight.</li>
+          </ul>
+        </div>
+      </div>
+      <p class="help-note">* In flight, steering takes priority: W/S steer up/down, speed rises on its own as you fly.</p>
+      <button id="btn-close-help" class="primary-btn">Back to flight</button>
+    </div>
+
+    <!-- Start screen -->
+    <div id="start-screen" class="overlay-screen hidden">
+      <div class="brand-mark">✦</div>
+      <p class="brand-sub center">SKYWARD LINE · HONG KONG HARBOUR EXPEDITIONS</p>
+      <h1 class="big-title">The Harbour Run</h1>
+      <p class="tagline">Thread the towers of Victoria Harbour. Dodge everything.<br />How far can you fly?</p>
+      <button id="btn-start" class="primary-btn big">Begin flight</button>
+      <p class="controls-hint">Steer with ← → ↑ ↓ / WASD, or drag on touch screens</p>
+      <p class="controls-hint" id="start-best"></p>
+    </div>
+
+    <!-- Game over screen -->
+    <div id="gameover-screen" class="overlay-screen hidden">
+      <p class="brand-sub center">FLIGHT ENDED</p>
+      <h1 class="big-title">Down in the Harbour</h1>
+      <div class="final-stats">
+        <div class="stat"><span class="stat-label">DISTANCE</span><span class="stat-value big" id="final-distance">0.00 km</span></div>
+        <div class="stat"><span class="stat-label">BEST</span><span class="stat-value big" id="final-best">0.00 km</span></div>
+      </div>
+      <p class="tagline" id="final-note"></p>
+      <button id="btn-restart" class="primary-btn big">Fly again</button>
+      <p class="controls-hint">or press Enter</p>
+    </div>
+
+  </body>
+</html>
